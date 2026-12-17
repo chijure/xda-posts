@@ -27,7 +27,7 @@ MD5: [B]6fe828ba98d1a51edaed68409d3d7b00[/B]
 [LIST]
 [*][B]Basics:[/B] boot, reboot, power off, screen off and on with the power button, deep sleep and wake
 [*][B]Display / GPU:[/B] Adreno 200 hardware rendering (no software fallback), auto-rotation without stripes
-[*][B]Touch:[/B] multitouch and accelerometer (auto-rotation)
+[*][B]Touch and sensors:[/B] multitouch, accelerometer (auto-rotation) and proximity sensor (the screen turns off against your ear during a call)
 [*][B]Audio:[/B] speaker, wired headset (also when plugged in before boot), microphone, voice recorder
 [*][B]FM radio:[/B] works with the headset as antenna; it turns on and off without hanging (see known issues)
 [*][B]Wi-Fi:[/B] scan, connect, browse
@@ -43,7 +43,7 @@ MD5: [B]6fe828ba98d1a51edaed68409d3d7b00[/B]
 [LIST]
 [*][B]SIM / mobile network:[/B] a SIM from another operator hits the carrier lock (the phone is an e0_mov_la, Movistar). MMS and Bluetooth audio during a call are [B]not tested[/B]. The APN list is the CyanogenMod one plus the stock Movistar Peru entries; for other carriers add the APN by hand.
 [*][B]GPS:[/B] the stock HAL starts and sees satellites, no final fix yet (needs a long test outdoors)
-[*][B]Compass and proximity sensors[/B]: not tested
+[*][B]Compass[/B]: the BMM050 reports readings that follow the orientation, but I have not tested it in a compass app or calibrated it
 [*][B]Long standby[/B] (hours) and idle battery drain: not measured. Deep sleep and wake unplugged worked in a 3-minute test (70 suspend/resume cycles, no errors); reports welcome
 [/LIST]
 
