@@ -26,7 +26,8 @@ Tested on real hardware:
 [*]ADB in recovery
 [*]Installing a ROM ZIP from the internal storage (CyanogenMod 7 for the E400)
 [*]Flashing the image with dd to mmcblk0p17 and booting it
-[*][B]Not tested by me:[/B] backup and restore of every partition, and the external microSD
+[*]External microSD mounted as /external_sd, including cards formatted as FAT32 with no partition table
+[*][B]Not tested by me:[/B] backup and restore of every partition
 [/LIST]
 
 [SIZE="4"][B]Partition layout used[/B][/SIZE]
@@ -64,12 +65,13 @@ From Android:
 
 [CODE]adb reboot recovery[/CODE]
 
+With the phone off: hold [B]Volume Down + Home + Power[/B] until the LG logo appears, then release the keys. Do this only with this recovery installed; on the stock recovery the same combination is the factory reset.
+
 [SIZE="4"][B]Download[/B][/SIZE]
 
 [LIST]
-[*][URL="https://www.androidfilehost.com/?fid=17900174959292982482"]twrp-3.1.1-0.3-e400.img[/URL] — 6479872 bytes
-[*][URL="https://drive.google.com/file/d/1497u97PnR4HGh2uMaX7T7FtEAZsNkUWG/view?usp=sharing"]twrp-3.1.1-0.3-e400.img[/URL] (Google Drive mirror)
-[*]MD5: [CODE]7551e4182ae077dcbe4384384dfd72d9[/CODE]
+[*][URL="https://drive.google.com/file/d/1497u97PnR4HGh2uMaX7T7FtEAZsNkUWG/view?usp=sharing"]twrp-3.1.1-0.3-e400.img[/URL]
+[*]MD5: [CODE]eaf2614b21357f93e5e866cb2fbec5d3[/CODE]
 [*][URL="https://xdaforums.com/t/rom-unofficial-2-3-7-cyanogenmod-7-for-lg-optimus-l3-e400.4806727/"]CyanogenMod 7 for LG Optimus L3 E400[/URL]
 [/LIST]
 
@@ -100,6 +102,12 @@ From Android:
 Include the exact model and stock firmware, what you did, and /tmp/recovery.log.
 
 [SIZE="4"][B]Changelog[/B][/SIZE]
+
+[B]2026-12-17 — 3.1.1-0.3 (re-upload, same version)[/B]
+
+[LIST]
+[*][B]Fixed:[/B] the microSD did not mount when the card has no partition table (FAT32 directly on mmcblk1, common on cards formatted by cameras or some PCs). The fstab only listed mmcblk1p1; it now falls back to mmcblk1. If you downloaded the image before this date, please update: the MD5 changed.
+[/LIST]
 
 [B]2026-10-28 — 3.1.1-0.3[/B]
 
