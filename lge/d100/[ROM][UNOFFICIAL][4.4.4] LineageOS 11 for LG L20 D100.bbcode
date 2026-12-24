@@ -1,0 +1,139 @@
+[CENTER][SIZE="5"][B][ROM][UNOFFICIAL][4.4.4] LineageOS 11 for LG L20 D100[/B][/SIZE][/CENTER]
+
+[CODE]#include <std_disclaimer.h>
+/*
+ * Your warranty is now void.
+ *
+ * I am not responsible for bricked devices, dead SD cards, lost IMEI,
+ * or you missing a call because the modem lost the network.
+ * Back up everything before flashing. YOU are choosing to make these
+ * modifications.
+ */[/CODE]
+
+[SIZE="4"][B]About[/B][/SIZE]
+
+This is an unofficial [B]LineageOS 11 (Android 4.4.4 KitKat)[/B] build for the [B]LG L20 D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]).
+
+It uses the stock LG kernel and proprietary files from firmware V10a. The device tree shares a `mt6572-common` base with this ROM's L50 D213 sibling (same blob set, byte-for-byte) — RIL, audio, Bluetooth, knockON, the boot image tool and sepolicy came from that common tree, with only the panel, density and kernel genuinely specific to this phone. Every result listed below was checked on real hardware.
+
+[COLOR="Red"][B]Only for the LG L20 D100. This device is a different hardware family from the LG L50 D213 (different panel, different LK) — do not cross-flash either direction.[/B][/COLOR]
+
+[COLOR="Red"][B]Requires root, the patched LK and TWRP:[/B][/COLOR]
+[LIST=1]
+[*][URL=""][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
+[*][URL=""][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/URL]
+[/LIST]
+
+[SIZE="4"][B]Device specs[/B][/SIZE]
+[LIST]
+[*]Device: LG L20 (LG-D100), codename luv20ss
+[*]Android version: 4.4.4 KitKat (LineageOS 11, cm-11.0)
+[*]Kernel: stock LG Linux 3.4.x (firmware V10a)
+[*]SoC: MediaTek MT6572, ARM Cortex-A7 with NEON
+[*]GPU: ARM Mali-400 MP (OpenGL ES 2.0)
+[*]RAM: 512 MB
+[*]Display: 240x320 QVGA, 120 dpi
+[*]Modem: MediaTek (2G/3G HSPA)
+[*]Base firmware: V10a (Android 4.4.2)
+[/LIST]
+
+[SIZE="4"][B]Current status: Beta[/B][/SIZE]
+
+[COLOR="Red"][B]Read the known issues before flashing.[/B][/COLOR] This is a first public build.
+
+[SIZE="4"][B]What's working:[/B][/SIZE]
+[LIST]
+[*][B]Display and HW acceleration:[/B] Mali-400 GLES driver, hwcomposer and HWUI, confirmed active for both SystemUI and third-party apps.
+[*][B]Touch and keys:[/B] multitouch and hardware keys.
+[*][B]Calls, SMS and SIM:[/B] network registration, outgoing calls, SMS and HSPA data. The IMEI is read from LG's protected partition as on stock.
+[*][B]Wi-Fi:[/B] MediaTek integrated Wi-Fi, WPA2.
+[*][B]Bluetooth:[/B] scan and pairing.
+[*][B]Audio:[/B] speaker and microphone (microphone confirmed after a rebuild against `TARGET_MTK_AUDIO_INPUT_ANY_RATE`).
+[*][B]FM radio:[/B] working, headphones and speaker, with a redesigned dial/presets/RDS interface over the stock MTK FM driver and library (`libfmjni.so`).
+[*][B]Camera:[/B] back camera preview and photo capture (confirmed end-to-end: preview renders, shutter stays responsive across repeated captures, real JPEGs land in `/sdcard/DCIM/Camera/`).
+[*][B]Video playback:[/B] MP4/H.264, MPEG-4, H.263 and VP8 (software decoders).
+[*][B]Sensors:[/B] accelerometer, proximity, vibration.
+[*][B]microSD:[/B] mounted as external storage; internal storage is emulated on /data.
+[*][B]Root:[/B] built-in superuser (Settings > Developer options > Root access).
+[/LIST]
+
+[SIZE="4"][B]Known issues:[/B][/SIZE]
+[LIST]
+[*][B]Camera can crash on a very fast cold open:[/B] on a freshly wiped device, tapping the shutter in the first second or two after opening Camera2 — before the HAL has finished opening — can crash the app with a NullPointerException. Root cause is understood (the shutter button has no "disabled until camera ready" guard) and a one-line fix is identified but not yet applied in this build. Wait a couple of seconds after opening the camera before the first shot.
+[*][B]Lockscreen clock can render with broken/open digit outlines[/B] (seen on 0, 2, 4, 9), intermittently — confirmed non-deterministic across otherwise-identical boots, so it is not fixed by a resource/overlay change and was not forced in this build. Reboot if you see it.
+[*][B]GPS:[/B] the GPS and AGPS services run, but an outdoor satellite fix is not confirmed yet. Please report.
+[*][B]Not tested yet:[/B] in-call audio through earpiece and wired headset, Bluetooth audio (A2DP). Please report.
+[*][B]adb root[/B] hangs adbd until you toggle USB debugging off and on. Use [I]adb shell su[/I] instead (enable Settings > Developer options > Root access > Apps and ADB).
+[*][B]Screen recording[/B] ([I]screenrecord[/I]) does not work.
+[/LIST]
+
+[SIZE="4"][B]Download:[/B][/SIZE]
+[LIST]
+[*][URL=""]lineage-11-20261223-UNOFFICIAL-luv20ss.zip[/URL] - 229 MB | MD5: 92fcf9bd28aa2f187dcabc96db0aff7b
+[*]Google Apps (optional): any [B]Android 4.4 (KitKat)[/B] ARM GApps package. GApps were not tested with this build yet. With 512 MB of RAM, a minimal package (pico) is recommended.
+[/LIST]
+
+[SIZE="4"][B]Install instructions:[/B][/SIZE]
+[LIST=1]
+[*]Root the phone, install the patched LK and TWRP (links above). The phone must be on firmware [B]V10a[/B].
+[*]Back up your IMEI and calibration partitions (Step 2 of the root guide), and keep the files on your PC. Do not skip this.
+[*]In TWRP, make a backup of System, Data and Boot and copy it to your PC.
+[*]Wipe [B]Data, Cache and Dalvik cache[/B] (Wipe > Factory Reset). Coming from the LG stock ROM, a wipe is required. Internal storage is kept.
+[*]Flash the ROM zip.
+[*](Optional) Flash a KitKat GApps package.
+[*]Reboot. The first boot takes longer while Android prepares the apps.
+[/LIST]
+
+[B]Going back to stock:[/B] restore your TWRP backup, or flash the V10a KDZ with LG's tools.
+
+[COLOR="Red"][SIZE="5"][CENTER]Do not mirror the download links without permission.[/CENTER][/SIZE][/COLOR]
+
+Screenshots:
+
+[IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/01-home.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/02-settings.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/03-about-phone.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/04-app-drawer.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/05-fm-radio.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/06-camera.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/07-lockscreen.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-lineage11/08-gallery.png[/IMG]
+
+[SIZE="4"][B]Source code:[/B][/SIZE]
+[LIST]
+[*][URL="https://github.com/chijure-android-system-development/android_device_lge_luv20ss"]Device tree[/URL] (branch cm-11.0)
+[*][URL=""]mt6572-common platform tree[/URL] (shared with the L50 D213 — RIL, audio, Bluetooth, knockON, sepolicy, boot image tool, FM radio app)
+[*][URL=""]Vendor blobs[/URL] (branch cm-11.0)
+[*][URL="https://github.com/chijure-android-system-development/lg-e450g-lk-patch"]LK patch[/URL] (folder d100)
+[/LIST]
+
+[SIZE="4"][B]Bug reports:[/B][/SIZE]
+Please include:
+[LIST]
+[*]Clean or dirty flash, and whether GApps are installed
+[*]Your carrier and the signal quality, for call or data issues
+[*]What you did, and what happened
+[*]A logcat ([I]adb logcat -v threadtime[/I]) and, for crashes, [I]adb shell su -c dmesg[/I]. Do not post huge logs unless asked.
+[/LIST]
+Do not report issues from other L20 variants.
+
+[SIZE="4"][B]Thanks to:[/B][/SIZE]
+[LIST]
+[*]LineageOS team: LineageOS 11 (cm-11.0) base, and the CyanogenMod team before it
+[*]MediaTek and LG: original device software and the GPL kernel source
+[*]autoprime, iomonster/thecubed and jcase: PurpleDrake (root)
+[*]TeamWin: TWRP
+[*][URL="https://xdaforums.com/member.php?u=5782200"]chijure[/URL]: port, MediaTek fixes, debugging and hardware testing
+[/LIST]
+
+[B][U][SIZE="4"][PLAIN]XDA:DevDB Information[/PLAIN][/SIZE][/U][/B]
+[SIZE=3][B][ROM][UNOFFICIAL][4.4.4] LineageOS 11 for LG L20 D100, ROM for the LG L20[/B][/SIZE]
+
+[B][U]Contributors[/U][/B]
+[B]chijure[/B]
+[B]ROM OS Version:[/B] 4.4.4 KitKat
+[B]ROM Kernel:[/B] Linux 3.4.x
+[B]ROM Firmware Required:[/B] Root, patched LK, TWRP, firmware V10a
+[B]Based On:[/B] LineageOS 11
+
+[B][U]Version Information[/U][/B]
+[B]Status:[/B] Beta
+[B]Current Stable Version:[/B] N/A
+[B]Current Beta Version:[/B] lineage-11-20261223-UNOFFICIAL-luv20ss
+[B]Build Date:[/B] 2026-12-23
+
+[B]Created[/B] 2026-12-24
+[B]Last Updated[/B] 2026-12-24

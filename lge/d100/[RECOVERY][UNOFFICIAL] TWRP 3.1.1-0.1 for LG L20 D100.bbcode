@@ -1,0 +1,115 @@
+[CENTER][SIZE="5"][B][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/B][/SIZE][/CENTER]
+
+[CODE]#include <std_disclaimer.h>
+/*
+ * Your warranty is now void.
+ *
+ * I am not responsible for bricked devices, dead SD cards, lost IMEI,
+ * or any other damage. Make a backup and verify your exact model before
+ * flashing. YOU are choosing to make these modifications.
+ */[/CODE]
+
+[SIZE="4"][B]About[/B][/SIZE]
+
+This is an unofficial TWRP 3.1.1-0.1 build for the [B]LG L20 D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]). It uses the unmodified stock LG kernel from firmware V10a and is built from the Android 4.4 OmniROM/TWRP tree, with the `watch_mdpi` theme and native `RGB_565` pixel format for this unit's real 240x320 QVGA panel — no stretching, no scaling.
+
+[COLOR="Red"][B]Only for the LG L20 D100. This device is a different hardware family from the LG L50 D213 (different panel, different LK) — do not cross-flash either direction.[/B][/COLOR]
+
+[COLOR="Red"][B]Requires root and the patched LK.[/B][/COLOR] The stock D100 bootloader refuses unsigned recovery images and shows [I]"ERROR: Boot cerification verify <-1>"[/I]. Follow this guide first:
+[URL=""][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
+
+[SIZE="4"][B]Current status[/B][/SIZE]
+
+Tested on real hardware, D100 on firmware V10a with the patched LK:
+
+[LIST]
+[*]Boot to recovery, display and touchscreen — correct proportions on the real 240x320 panel (confirmed via a direct framebuffer dump, see screenshots below).
+[*]ADB in recovery
+[*]Mount /system, /data and /cache
+[*]Install ZIP packages (used to install the LineageOS 11 ROM for this phone)
+[*]Backup and restore of System/Data/Cache/Boot/Recovery (used before the first ROM flash; all five MD5s verified against TWRP's own output across two passes)
+[*]Wipe Cache and Dalvik cache, Factory Reset
+[*]Reboot to System returns to Android (no recovery loop)
+[*]Screen stays off correctly when idle (see "Important notes" below for the one quirk this required)
+[/LIST]
+
+[B]Not tested yet:[/B] external microSD and MTP in recovery.
+
+[B]Not included:[/B] exFAT and decryption of an encrypted /data.
+
+[SIZE="4"][B]Important notes[/B][/SIZE]
+
+[LIST]
+[*][B]Internal storage lives in /data/media.[/B] "Wipe > Factory Reset" and "Wipe Data" keep your internal storage (photos, downloads) by design. "Format Data" erases it.
+[*][B]No physical key combo enters recovery on this unit[/B] (see the FAQ in the root/unlock guide for why — it's not wired up in this LK at all). Use [I]adb reboot recovery[/I], or enable Settings > Developer options > Advanced reboot on the ROM once installed.
+[*][B]This panel's driver doesn't implement the screen-blank ioctl[/B] TWRP's idle-timeout code normally calls (`mtkfb` returns "Invalid argument"). Brightness-based dimming works fine on its own, so this build disables the blank-ioctl call (`TW_NO_SCREEN_BLANK`) and lets brightness=0 do the screen-off instead — confirmed on-device that the screen does go fully dark at timeout.
+[*][B]Never format /protect_f or /protect_s[/B] (mmcblk0p2 and mmcblk0p3). They hold RF calibration and modem data; without them the phone loses the network.
+[/LIST]
+
+[SIZE="4"][B]Installation[/B][/SIZE]
+
+[B]Before starting:[/B] the phone must be rooted and running the patched LK (see the guide above), with USB debugging enabled.
+
+[B]1. Back up the current recovery:[/B]
+[CODE]adb shell "su -c 'dd if=/dev/recovery of=/sdcard/recovery-stock.img bs=512 count=16076'"
+adb pull /sdcard/recovery-stock.img[/CODE]
+
+[B]2. Flash TWRP:[/B]
+[CODE]adb push twrp-3.1.1-0.1-luv20ss.img /sdcard/twrp.img
+adb shell "su -c 'dd if=/sdcard/twrp.img of=/dev/recovery bs=512; sync'"[/CODE]
+
+[B]3. Verify the readback before rebooting:[/B]
+[CODE]adb shell "su -c 'sync; echo 3 > /proc/sys/vm/drop_caches; sleep 2; dd if=/dev/recovery bs=512 count=16076 | md5sum'"[/CODE]
+It must print [B]cca1949a19c365753b70dc080121ce71[/B]. [COLOR="Red"][B]If it does not match, do NOT reboot:[/B][/COLOR] repeat Step 2.
+
+[I]sync[/I] and [I]drop_caches[/I] make sure the readback comes from the eMMC itself and not from what is still in memory: otherwise the check can pass while the partition is not completely written yet, and a reboot right away leaves it half written.
+
+[I]/dev/recovery[/I] is an MTK character device: always read it with [I]bs=512[/I] and an explicit [I]count[/I].
+
+[SIZE="4"][B]Entering recovery[/B][/SIZE]
+
+From Android or from TWRP:
+[CODE]adb reboot recovery[/CODE]
+
+On LineageOS 11 you can also enable [I]Settings > Developer options > Advanced reboot[/I] and choose Recovery from the power menu. No hardware key combo is known to work on this unit (see the FAQ in the root/unlock guide).
+
+[SIZE="4"][B]Download[/B][/SIZE]
+
+[LIST]
+[*][URL=""]twrp-3.1.1-0.1-luv20ss.img[/URL] - 7.9 MB | MD5: cca1949a19c365753b70dc080121ce71
+[/LIST]
+
+[SIZE="4"][B]Screenshots[/B][/SIZE]
+
+[IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/d100/screenshots/luv20ss-twrp/01-main.png[/IMG]
+
+[SIZE="4"][B]Source code[/B][/SIZE]
+
+[LIST]
+[*][URL="https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni/tree/twrp-4.4-deprecated"]Omni/TWRP 4.4 deprecated manifest[/URL]
+[*][URL="https://github.com/chijure-android-system-development/android_device_lge_luv20ss"]LG L20 D100 TWRP device tree[/URL]. Its README documents the partition layout, the panel/theme bring-up and the screen-blank quirk above.
+[/LIST]
+
+[SIZE="4"][B]Device information[/B][/SIZE]
+
+[LIST]
+[*]Device: LG L20 (LG-D100), codename luv20ss
+[*]SoC: MediaTek MT6572, Cortex-A7
+[*]Display: 240x320 QVGA, 120 dpi (ldpi)
+[*]Storage: eMMC (system mmcblk0p8, cache mmcblk0p9, data mmcblk0p10, external_sd mmcblk0p11)
+[*]Stock Android: 4.4.2 KitKat, firmware V10a
+[*]Kernel: stock LG Linux 3.4.x
+[/LIST]
+
+[SIZE="4"][B]Bug reports[/B][/SIZE]
+
+Include your exact model and stock firmware, what you did, what happened, and [I]/tmp/recovery.log[/I] ([I]adb pull /tmp/recovery.log[/I]). Do not report issues from other L20 variants.
+
+[SIZE="4"][B]Credits[/B][/SIZE]
+
+[LIST]
+[*]TeamWin: TWRP
+[*]OmniROM: Android 4.4 recovery tree
+[*]MediaTek and LG: original device software and kernel
+[*][URL="https://xdaforums.com/member.php?u=5782200"]chijure[/URL]: device tree, bring-up and hardware testing
+[/LIST]
