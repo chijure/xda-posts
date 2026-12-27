@@ -11,12 +11,12 @@
 
 [SIZE="4"][B]About[/B][/SIZE]
 
-This is an unofficial TWRP 3.1.1-0.1 build for the [B]LG L20 D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]). It uses the unmodified stock LG kernel from firmware V10a and is built from the Android 4.4 OmniROM/TWRP tree, with the `watch_mdpi` theme and native `RGB_565` pixel format for this unit's real 240x320 QVGA panel — no stretching, no scaling.
+This is an unofficial TWRP 3.1.1-0.1 build for the [B]LG L20 D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]). It uses the unmodified stock LG kernel from firmware V10a and is built from the Android 4.4 OmniROM/TWRP tree, with the [ICODE]watch_mdpi[/ICODE] theme and native [ICODE]RGB_565[/ICODE] pixel format for this unit's real 240x320 QVGA panel — no stretching, no scaling.
 
 [COLOR="Red"][B]Only for the LG L20 D100. This device is a different hardware family from the LG L50 D213 (different panel, different LK) — do not cross-flash either direction.[/B][/COLOR]
 
 [COLOR="Red"][B]Requires root and the patched LK.[/B][/COLOR] The stock D100 bootloader refuses unsigned recovery images and shows [I]"ERROR: Boot cerification verify <-1>"[/I]. Follow this guide first:
-[URL=""][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
+[URL="https://xdaforums.com/t/guide-how-to-root-and-unlock-the-bootloader-lg-l20-d100-mt6572.4815122/"][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
 
 [SIZE="4"][B]Current status[/B][/SIZE]
 
@@ -26,7 +26,7 @@ Tested on real hardware, D100 on firmware V10a with the patched LK:
 [*]Boot to recovery, display and touchscreen — correct proportions on the real 240x320 panel (confirmed via a direct framebuffer dump, see screenshots below).
 [*]ADB in recovery
 [*]Mount /system, /data and /cache
-[*]Install ZIP packages (used to install the LineageOS 11 ROM for this phone)
+[*]Install ZIP packages (used to install the [URL="https://xdaforums.com/t/rom-unofficial-4-4-4-lineageos-11-for-lg-l20-d100.4815125/"]LineageOS 11 ROM for this phone[/URL])
 [*]Backup and restore of System/Data/Cache/Boot/Recovery (used before the first ROM flash; all five MD5s verified against TWRP's own output across two passes)
 [*]Wipe Cache and Dalvik cache, Factory Reset
 [*]Reboot to System returns to Android (no recovery loop)
@@ -42,7 +42,7 @@ Tested on real hardware, D100 on firmware V10a with the patched LK:
 [LIST]
 [*][B]Internal storage lives in /data/media.[/B] "Wipe > Factory Reset" and "Wipe Data" keep your internal storage (photos, downloads) by design. "Format Data" erases it.
 [*][B]No physical key combo enters recovery on this unit[/B] (see the FAQ in the root/unlock guide for why — it's not wired up in this LK at all). Use [I]adb reboot recovery[/I], or enable Settings > Developer options > Advanced reboot on the ROM once installed.
-[*][B]This panel's driver doesn't implement the screen-blank ioctl[/B] TWRP's idle-timeout code normally calls (`mtkfb` returns "Invalid argument"). Brightness-based dimming works fine on its own, so this build disables the blank-ioctl call (`TW_NO_SCREEN_BLANK`) and lets brightness=0 do the screen-off instead — confirmed on-device that the screen does go fully dark at timeout.
+[*][B]This panel's driver doesn't implement the screen-blank ioctl[/B] TWRP's idle-timeout code normally calls ([ICODE]mtkfb[/ICODE] returns "Invalid argument"). Brightness-based dimming works fine on its own, so this build disables the blank-ioctl call ([ICODE]TW_NO_SCREEN_BLANK[/ICODE]) and lets brightness=0 do the screen-off instead — confirmed on-device that the screen does go fully dark at timeout.
 [*][B]Never format /protect_f or /protect_s[/B] (mmcblk0p2 and mmcblk0p3). They hold RF calibration and modem data; without them the phone loses the network.
 [/LIST]
 
@@ -87,6 +87,7 @@ On LineageOS 11 you can also enable [I]Settings > Developer options > Advanced r
 
 [LIST]
 [*][URL="https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni/tree/twrp-4.4-deprecated"]Omni/TWRP 4.4 deprecated manifest[/URL]
+[*][URL="https://opensource.lge.com"]LG GPL kernel source[/URL] (search for D100; this recovery uses the unmodified stock kernel)
 [*][URL="https://github.com/chijure-android-system-development/android_device_lge_luv20ss"]LG L20 D100 TWRP device tree[/URL]. Its README documents the partition layout, the panel/theme bring-up and the screen-blank quirk above.
 [/LIST]
 

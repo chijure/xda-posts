@@ -14,14 +14,14 @@
 
 This is an unofficial [B]LineageOS 11 (Android 4.4.4 KitKat)[/B] build for the [B]LG L20 D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]).
 
-It uses the stock LG kernel and proprietary files from firmware V10a. The device tree shares a `mt6572-common` base with this ROM's L50 D213 sibling (same blob set, byte-for-byte) — RIL, audio, Bluetooth, knockON, the boot image tool and sepolicy came from that common tree, with only the panel, density and kernel genuinely specific to this phone. Every result listed below was checked on real hardware.
+It uses the stock LG kernel and proprietary files from firmware V10a. The device tree shares a [ICODE]mt6572-common[/ICODE] base with this ROM's L50 D213 sibling (same blob set, byte-for-byte) — RIL, audio, Bluetooth, knockON, the boot image tool and sepolicy came from that common tree, with only the panel, density and kernel genuinely specific to this phone. Every result listed below was checked on real hardware.
 
 [COLOR="Red"][B]Only for the LG L20 D100. This device is a different hardware family from the LG L50 D213 (different panel, different LK) — do not cross-flash either direction.[/B][/COLOR]
 
 [COLOR="Red"][B]Requires root, the patched LK and TWRP:[/B][/COLOR]
 [LIST=1]
-[*][URL=""][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
-[*][URL=""][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/URL]
+[*][URL="https://xdaforums.com/t/guide-how-to-root-and-unlock-the-bootloader-lg-l20-d100-mt6572.4815122/"][GUIDE] How To Root and Unlock the Bootloader LG L20 D100 (MT6572)[/URL]
+[*][URL="https://xdaforums.com/t/recovery-unofficial-twrp-3-1-1-0-1-for-lg-l20-d100.4815123/"][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/URL]
 [/LIST]
 
 [SIZE="4"][B]Device specs[/B][/SIZE]
@@ -48,9 +48,9 @@ It uses the stock LG kernel and proprietary files from firmware V10a. The device
 [*][B]Calls, SMS and SIM:[/B] network registration, outgoing calls, SMS and HSPA data. The IMEI is read from LG's protected partition as on stock.
 [*][B]Wi-Fi:[/B] MediaTek integrated Wi-Fi, WPA2.
 [*][B]Bluetooth:[/B] scan and pairing.
-[*][B]Audio:[/B] speaker and microphone (microphone confirmed after a rebuild against `TARGET_MTK_AUDIO_INPUT_ANY_RATE`).
-[*][B]FM radio:[/B] working, headphones and speaker, with a redesigned dial/presets/RDS interface over the stock MTK FM driver and library (`libfmjni.so`).
-[*][B]Camera:[/B] back camera preview and photo capture (confirmed end-to-end: preview renders, shutter stays responsive across repeated captures, real JPEGs land in `/sdcard/DCIM/Camera/`).
+[*][B]Audio:[/B] speaker and microphone (microphone confirmed after a rebuild against [ICODE]TARGET_MTK_AUDIO_INPUT_ANY_RATE[/ICODE]).
+[*][B]FM radio:[/B] working, headphones and speaker, with a redesigned dial/presets/RDS interface over the stock MTK FM driver and library ([ICODE]libfmjni.so[/ICODE]).
+[*][B]Camera:[/B] back camera preview and photo capture (confirmed end-to-end: preview renders, shutter stays responsive across repeated captures, real JPEGs land in [ICODE]/sdcard/DCIM/Camera/[/ICODE]).
 [*][B]Video playback:[/B] MP4/H.264, MPEG-4, H.263 and VP8 (software decoders).
 [*][B]Sensors:[/B] accelerometer, proximity, vibration.
 [*][B]microSD:[/B] mounted as external storage; internal storage is emulated on /data.

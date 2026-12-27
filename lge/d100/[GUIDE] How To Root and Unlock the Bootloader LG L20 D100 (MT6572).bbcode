@@ -18,13 +18,13 @@ The LG L20 [B]D100[/B] (codename [B]luv20ss[/B], MediaTek [B]MT6572[/B]) has a l
 
 This guide does two things:
 [LIST=1]
-[*][B]Root[/B] with PurpleDrake, abusing LG's backup/restore recovery mode (`--bnr_recovery`). It writes su to /system and flashes nothing, so it works with the locked bootloader.
+[*][B]Root[/B] with PurpleDrake, abusing LG's backup/restore recovery mode ([ICODE]--bnr_recovery[/ICODE]). It writes su to /system and flashes nothing, so it works with the locked bootloader.
 [*][B]Install a patched LK[/B]: a single [B]4-byte[/B] patch that makes the RECOVERY verification call always report success. Written from Android with dd, using the root from step 1.
 [/LIST]
 
 [B]What you get:[/B]
 [LIST]
-[*]Unsigned recovery images boot, for example [URL=""]TWRP 3.1.1-0.1 for the LG L20 D100[/URL].
+[*]Unsigned recovery images boot, for example [URL="https://xdaforums.com/t/recovery-unofficial-twrp-3-1-1-0-1-for-lg-l20-d100.4815123/"]TWRP 3.1.1-0.1 for the LG L20 D100[/URL].
 [*][B]No data wipe:[/B] nothing in this guide erases userdata.
 [*]Fully reversible: the stock LK is included in the kit and goes back the same way.
 [*]Android keeps booting normally with the stock boot image — the patch only touches the RECOVERY check.
@@ -33,7 +33,7 @@ This guide does two things:
 [SIZE="4"][B]Supported firmware[/B][/SIZE]
 
 [LIST]
-[*][B]D100 - V10a[/B] (Android 4.4.2, `luv20ss_global_com`): tested.
+[*][B]D100 - V10a[/B] (Android 4.4.2, [ICODE]luv20ss_global_com[/ICODE]): tested.
 [/LIST]
 
 [COLOR="Red"][B]Do not use this kit on any other model or firmware.[/B][/COLOR] The patch script compares your LK's SHA-256 with the stock V10a one before writing anything; if it differs, stop. Tested on one D100.
@@ -44,7 +44,7 @@ This guide does two things:
 [*][URL="https://drive.google.com/file/d/17jh1rZC0sdLNq3HTf-Q84nOJuRsc9VVc/view?usp=sharing"]LG-D100-Bootloader-Unlock.zip[/URL] - 320 KB | MD5: 311f1a5161333473903e8abdb9b28e01
 [/LIST]
 
-The kit contains the [B]patched LK[/B] (`lk/lk-patched-D100.bin`), the [B]stock V10a LK[/B] to go back (`lk/lk-stock-D100.bin`), SHA256SUMS, the patch script and a README.txt with the same steps. Unzip it and run every command below from its folder.
+The kit contains the [B]patched LK[/B] ([ICODE]lk/lk-patched-D100.bin[/ICODE]), the [B]stock V10a LK[/B] to go back ([ICODE]lk/lk-stock-D100.bin[/ICODE]), SHA256SUMS, the patch script and a README.txt with the same steps. Unzip it and run every command below from its folder.
 
 [CODE]5fdf7edad181793692a8ea27060690b877a3ca62b4388dd9a9ce7295530b2b59  lk/lk-stock-D100.bin
 f83d5188ccf683c8fbcb8de3337c4164a14a1850c7d1e00bb33f417db9dea584  lk/lk-patched-D100.bin[/CODE]
@@ -55,7 +55,7 @@ f83d5188ccf683c8fbcb8de3337c4164a14a1850c7d1e00bb33f417db9dea584  lk/lk-patched-
 [*]LG D100 on firmware [B]V10a[/B], battery at 50% or more.
 [*]A PC with [B]adb[/B] ([URL="https://developer.android.com/tools/releases/platform-tools"]Android SDK Platform-Tools[/URL]) and the LG USB driver (Windows).
 [*]On the phone: Developer options enabled (tap Build number 7 times), [B]USB debugging ON[/B], and USB connection mode set to [B]Media sync (MTP)[/B].
-[*][B]PurpleDrake Lite R03[/B] (by autoprime, iomonster/thecubed and jcase) for the root step. Same exploit, same build, as the [URL=""]L50 D213 root guide[/URL] — nothing in it is device-specific.
+[*][URL="https://xdaforums.com/t/root-root-your-lg-g3-easily-with-purpledrake-lite-osx-linux-windows.2821000/"][B]PurpleDrake Lite R03[/B][/URL] (by autoprime, iomonster/thecubed and jcase) for the root step. Download it from the authors' thread: it was written for the LG G3, and the same method works on the D100. MD5 of the copy used for this guide: 3fcf18e74dcf2b09965f0163819e4786
 [/LIST]
 
 [SIZE="4"][B]Step 1 — Root with PurpleDrake[/B][/SIZE]
@@ -65,7 +65,7 @@ Check that adb sees the phone and that it is the right model and firmware:
 adb shell getprop ro.product.model          (LG-D100)
 adb shell getprop ro.build.fingerprint       (…luv20ss_global_com…/V10a…)[/CODE]
 
-Run the launcher for your OS (`purpledrake_windows.bat`, `purpledrake_linux.sh` or `purpledrake_osx.command`) and follow the prompts: temporary root, then permanent root, then reboot.
+Run the launcher for your OS ([ICODE]purpledrake_windows.bat[/ICODE], [ICODE]purpledrake_linux.sh[/ICODE] or [ICODE]purpledrake_osx.command[/ICODE]) and follow the prompts: temporary root, then permanent root, then reboot.
 
 [B]Linux only:[/B] the adb bundled with PurpleDrake (2014) needs OpenSSL 1.0.0 and, on a modern distro, waits for the device forever without an error. Make it use your system adb:
 [CODE]sed -i 's|$ADBPATH/adb|adb|g' assets/purpledrake_main.sh[/CODE]
@@ -77,7 +77,7 @@ PurpleDrake installs su 2.00 but no manager app. Installing the SuperSU 2.82 APK
 
 [SIZE="4"][B]Step 2 — Back up the partitions unique to your phone (do not skip)[/B][/SIZE]
 
-These hold your [B]IMEI, RF calibration, Bluetooth/Wi-Fi addresses and the modem NVRAM[/B]. A ROM install or a full wipe cannot recreate them. Back them up now, while everything works — this device uses the same MTK layout as the D213, read from `/dev/block/mmcblk0` with the skip/count taken from `/proc/dumchar_info`:
+These hold your [B]IMEI, RF calibration, Bluetooth/Wi-Fi addresses and the modem NVRAM[/B]. A ROM install or a full wipe cannot recreate them. Back them up now, while everything works — this device uses the same MTK layout as the D213, read from [ICODE]/dev/block/mmcblk0[/ICODE] with the skip/count taken from [ICODE]/proc/dumchar_info[/ICODE]:
 [CODE]adb shell "su -c 'cat /proc/dumchar_info'"   # confirm offsets for your unit before trusting the ones below
 adb shell "su -c 'dd if=/dev/block/mmcblk0p2 of=/sdcard/protect_f.img bs=4096'"
 adb shell "su -c 'dd if=/dev/block/mmcblk0p3 of=/sdcard/protect_s.img bs=4096'"
@@ -86,7 +86,7 @@ adb pull /sdcard/protect_s.img[/CODE]
 
 [COLOR="Red"][B]Two traps on this phone:[/B][/COLOR]
 [LIST]
-[*]Read NVRAM/misc2/proinfo from [I]/dev/block/mmcblk0[/I] with the exact [I]skip/count[/I] your own `dumchar_info` reports, never from the MTK character device directly — it does not stop at the end of the partition and fills your storage.
+[*]Read NVRAM/misc2/proinfo from [I]/dev/block/mmcblk0[/I] with the exact [I]skip/count[/I] your own [ICODE]dumchar_info[/ICODE] reports, never from the MTK character device directly — it does not stop at the end of the partition and fills your storage.
 [*]Always use [I]adb pull[/I]. Redirecting [I]adb shell dd[/I] output to a file on the PC corrupts binary data.
 [/LIST]
 
@@ -105,7 +105,7 @@ sha256sum lk-backup.bin
 [*][COLOR="Red"][B]Anything else: STOP.[/B][/COLOR] Your LK is different and this patch is not for it. Do not flash anything.
 [/LIST]
 
-`/dev/uboot` is an MTK character device: read it with `bs=512 count=1024`. Large block sizes (bs=1M) return only a few bytes.
+[ICODE]/dev/uboot[/ICODE] is an MTK character device: read it with [ICODE]bs=512 count=1024[/ICODE]. Large block sizes (bs=1M) return only a few bytes.
 
 [SIZE="4"][B]Step 4 — Flash the patched LK[/B][/SIZE]
 
@@ -114,7 +114,7 @@ adb shell "su -c 'dd if=/sdcard/lk-patched.bin of=/dev/uboot; sync'"[/CODE]
 
 [SIZE="4"][B]Step 5 — Verify the readback before rebooting[/B][/SIZE]
 
-`sync` and `drop_caches` make sure the readback comes from the eMMC itself and not from what is still in memory: otherwise the check can pass while the partition is not completely written yet, and a reboot right away leaves it half written.
+[ICODE]sync[/ICODE] and [ICODE]drop_caches[/ICODE] make sure the readback comes from the eMMC itself and not from what is still in memory: otherwise the check can pass while the partition is not completely written yet, and a reboot right away leaves it half written.
 
 [CODE]adb shell "su -c 'sync; echo 3 > /proc/sys/vm/drop_caches; sleep 3; dd if=/dev/uboot of=/sdcard/lk-readback.bin bs=512 count=1024; chmod 644 /sdcard/lk-readback.bin'"
 adb pull /sdcard/lk-readback.bin
@@ -134,7 +134,7 @@ Verify the readback as in Step 5 (it must be 5fdf7eda…), then reboot.
 
 [SIZE="4"][B]Next step: TWRP[/B][/SIZE]
 
-Install a custom recovery: [URL=""][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/URL]. Then, if you want a custom ROM: [URL=""][ROM][UNOFFICIAL][4.4.4] LineageOS 11 for LG L20 D100[/URL].
+Install a custom recovery: [URL="https://xdaforums.com/t/recovery-unofficial-twrp-3-1-1-0-1-for-lg-l20-d100.4815123/"][RECOVERY][UNOFFICIAL] TWRP 3.1.1-0.1 for LG L20 D100[/URL]. Then, if you want a custom ROM: [URL="https://xdaforums.com/t/rom-unofficial-4-4-4-lineageos-11-for-lg-l20-d100.4815125/"][ROM][UNOFFICIAL][4.4.4] LineageOS 11 for LG L20 D100[/URL].
 
 [SIZE="4"][B]FAQ[/B][/SIZE]
 
@@ -145,7 +145,7 @@ No. Root and the LK patch do not erase anything.
 Not tested. Step 3 will refuse any LK that is not byte-identical to the stock V10a one. Do not force it.
 
 [B]How do I enter recovery?[/B]
-Use [I]adb reboot recovery[/I] from Android or from TWRP. No physical key combo was found to work on this unit — `Vol+ + Power` and `Vol- + Power` were both tried on real hardware and neither enters recovery. Ghidra analysis of this LK shows LG's own key-check routine is compiled in but never called (confirmed: zero cross-references to its debug strings anywhere in the binary) — the only wired-up recovery-entry path reads the boot command from the `misc` partition, exactly what `adb reboot recovery` already writes.
+Use [I]adb reboot recovery[/I] from Android or from TWRP. No physical key combo was found to work on this unit — [ICODE]Vol+ + Power[/ICODE] and [ICODE]Vol- + Power[/ICODE] were both tried on real hardware and neither enters recovery. Ghidra analysis of this LK shows LG's own key-check routine is compiled in but never called (confirmed: zero cross-references to its debug strings anywhere in the binary) — the only wired-up recovery-entry path reads the boot command from the [ICODE]misc[/ICODE] partition, exactly what [ICODE]adb reboot recovery[/ICODE] already writes.
 
 [B]A recovery shows "ERROR: Boot cerification verify <-1>".[/B]
 The patched LK is not installed. Boot Android and repeat Steps 4 and 5.
@@ -159,7 +159,7 @@ The D100's LK is not the same build as the D213's — 256,122 of 524,288 bytes d
 
 [LIST]
 [*][URL="https://chijure.github.io/es/blog/purpledrake-lg-l20/"]Root with PurpleDrake on the L20[/URL] — same exploit as the D213, unchanged.
-[*][URL="https://chijure.github.io/es/blog/lk-d100-hipotesis-refutada/"]Un análisis estático decía que no había firma. Una prueba en hardware lo desmintió[/URL] — radare2 static trace concluded RECOVERY wasn't signature-checked at all; a one-byte corruption test on real hardware proved that wrong. A second, more careful radare2 pass found the check is reached through a function-pointer indirection (`blx`, not a plain `bl`), not visible to a first cross-reference search. A third pass, with Ghidra's full auto-analysis and decompilation, found the exact call site (`FUN_8003f0e0`, a 32-instruction wrapper) and the final 4-byte patch, replacing it with `movs r0, #0; bx lr`.
+[*][URL="https://chijure.github.io/es/blog/lk-d100-hipotesis-refutada/"]Un análisis estático decía que no había firma. Una prueba en hardware lo desmintió[/URL] — radare2 static trace concluded RECOVERY wasn't signature-checked at all; a one-byte corruption test on real hardware proved that wrong. A second, more careful radare2 pass found the check is reached through a function-pointer indirection ([ICODE]blx[/ICODE], not a plain [ICODE]bl[/ICODE]), not visible to a first cross-reference search. A third pass, with Ghidra's full auto-analysis and decompilation, found the exact call site ([ICODE]FUN_8003f0e0[/ICODE], a 32-instruction wrapper) and the final 4-byte patch, replacing it with [ICODE]movs r0, #0; bx lr[/ICODE].
 [/LIST]
 
 [SIZE="4"][B]Credits[/B][/SIZE]
