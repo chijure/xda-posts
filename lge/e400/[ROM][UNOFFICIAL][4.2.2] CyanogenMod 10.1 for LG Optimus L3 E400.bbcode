@@ -1,0 +1,165 @@
+[CENTER][SIZE="5"][B][ROM][UNOFFICIAL][4.2.2] CyanogenMod 10.1 for LG Optimus L3 E400[/B][/SIZE][/CENTER]
+
+[CODE]#include <std_disclaimer.h>
+/*
+ * Your warranty is now void.
+ *
+ * I am not responsible for bricked devices, dead SD cards, lost IMEI,
+ * missed calls, alarms that fail, or any other damage. Make a full backup
+ * before flashing. YOU are choosing to make these modifications.
+ */[/CODE]
+
+[B]About[/B]
+
+This is an unofficial CyanogenMod 10.1 (Android 4.2.2 Jelly Bean) build for the [B]LG Optimus L3 E400[/B] (e0, Qualcomm MSM7x27A, Adreno 200, 240x320). It runs a [B]3.4 kernel built from source[/B] and uses the stock V10c modem and radio libraries, so the phone can register on the network with the new kernel.
+
+[COLOR="Red"][B]Early test build. Read the status list and the warning below before flashing. It was tested on a single phone with one Movistar Peru SIM.[/B][/COLOR]
+
+[COLOR="Red"][B]Warning about my test phone:[/B] it has had random data corruption (stuck on the boot animation after a reboot), both on /system and on the Dalvik cache. Files read back differently from one read to the next, even from recovery, so I believe the internal eMMC of this unit is failing. I have no second E400 to confirm that the ROM or the 3.4 kernel plays no part. [B]If you see it, please report it.[/B] Wiping the Dalvik cache in TWRP got my phone booting again.[/COLOR]
+
+[B]Device specs[/B]
+[LIST]
+[*]Device: LG Optimus L3 E400 (e0)
+[*]Android version: 4.2.2 Jelly Bean (CyanogenMod 10.1)
+[*]Kernel: Linux 3.4.0, built from source
+[*]SoC: Qualcomm MSM7x27A
+[*]GPU: Adreno 200
+[*]Screen: 240x320 QVGA
+[/LIST]
+
+[SIZE="4"][B]Current status — Beta[/B][/SIZE]
+
+Build: [B]cm-10.1-20261227-UNOFFICIAL-e400.zip[/B] | MD5: 72b230b1e386c24b15d573083f0a795e
+
+[SIZE="4"][B]What's working[/B][/SIZE]
+
+Checked on this build (clean install):
+[LIST]
+[*][B]Basics:[/B] boot, reboot
+[*][B]SIM / mobile network:[/B] SIM detected, registers on HSDPA, baseband version shown
+[*][B]Charging with the phone off:[/B] stock charger animation
+[*][B]Voice calls:[/B] outgoing call dials and rings
+[*][B]Camera:[/B] photos up to 2048x1536 and video (H.264 with AAC audio, 352x288)
+[*][B]Wi-Fi:[/B] connects and gets an IP address
+[*][B]Bluetooth:[/B] turns on
+[/LIST]
+
+Checked on earlier builds of the same tree, not retested on this one:
+[LIST]
+[*][B]Incoming voice call:[/B] answered, audio in both directions
+[*][B]Storage:[/B] internal and microSD
+[*][B]Voice recorder[/B]
+[/LIST]
+
+[SIZE="4"][B]Untested[/B][/SIZE]
+
+[LIST]
+[*]SMS and mobile data (my SIM has no balance)
+[*]Bluetooth pairing and file transfer on this build
+[*]Wi-Fi hotspot, proximity sensor during a call, GPS
+[*]Any other E400 variant or carrier
+[/LIST]
+
+[SIZE="4"][B]Known issues[/B][/SIZE]
+
+[LIST]
+[*]No Bluetooth audio (A2DP)
+[*]No FM radio
+[*]Video records at 352x288 only
+[*]About 157 MB of space for apps (/data partition)
+[/LIST]
+
+[SIZE="4"][B]Download[/B][/SIZE]
+
+[LIST]
+[*][URL="https://drive.google.com/file/d/1W29UJc2cpn1kplSj5M0jSGCO8MtsQEOY/view?usp=sharing"]cm-10.1-20261227-UNOFFICIAL-e400.zip (Google Drive)[/URL] - 151.7 MB
+[*]MD5: [CODE]72b230b1e386c24b15d573083f0a795e[/CODE]
+[*][URL="https://xdaforums.com/t/recovery-unofficial-twrp-3-1-1-0-3-for-lg-optimus-l3-e400.4806725/"]TWRP 3.1.1-0.3 for LG Optimus L3 E400[/URL] (thread with download and flashing instructions)
+[/LIST]
+
+[SIZE="4"][B]Installation[/B][/SIZE]
+
+[COLOR="Red"][B]Back up everything first (at least /data and the boot partition). Make sure the phone is an E400.[/B][/COLOR]
+
+[LIST=1]
+[*]Install a custom recovery ([URL="https://xdaforums.com/t/recovery-unofficial-twrp-3-1-1-0-3-for-lg-optimus-l3-e400.4806725/"]TWRP for the E400[/URL]).
+[*]Copy the ROM ZIP to the microSD card.
+[*]Boot into TWRP and make a backup.
+[*]Wipe data/factory reset, cache and Dalvik cache.
+[*]Install the ZIP and reboot. The first boot takes a few minutes.
+[/LIST]
+
+My phone has the stock V10c baseband. Other baseband versions are untested.
+
+[COLOR="Red"][SIZE="5"][CENTER]Do not mirror the download without permission.[/CENTER][/SIZE][/COLOR]
+
+[SIZE="4"][B]Screenshots[/B][/SIZE]
+
+[IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/e400/screenshots/cm10.1/01-home.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/e400/screenshots/cm10.1/05-app-drawer.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/e400/screenshots/cm10.1/04-settings.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/e400/screenshots/cm10.1/03-about-kernel.png[/IMG] [IMG]https://raw.githubusercontent.com/chijure/xda-posts/master/lge/e400/screenshots/cm10.1/02-about.png[/IMG]
+
+[SIZE="4"][B]Notes for developers[/B][/SIZE]
+
+[LIST]
+[*]The stock V10c libril-qc-1 is binary patched: ICU 4.4 symbol names to ICU 48, and the offset of uusInfo in RIL_Dial (without it rild crashes when dialing).
+[*]libril needs a small patch that exports __aeabi_ulcmp (in patches/ of the device tree).
+[*]Init never starts the late_start class on this device, so qmuxd, netmgrd and the radio helpers are in class main.
+[/LIST]
+
+[SIZE="4"][B]Source code[/B][/SIZE]
+
+[LIST]
+[*][URL="https://github.com/chijure-android-system-development/android_device_lge_e400/tree/cm-10.1"]LG E400 device tree[/URL] (branch cm-10.1)
+[*][URL="https://github.com/chijure-android-system-development/android_vendor_lge_e400/tree/cm-10.1"]LG E400 vendor blobs[/URL] (branch cm-10.1)
+[*][URL="https://github.com/chijure-android-system-development/lge-kernel-lproj/tree/android-msm-3.4-jb4.2-e0"]Kernel 3.4[/URL] (branch android-msm-3.4-jb4.2-e0)
+[/LIST]
+
+[SIZE="4"][B]Bug reports[/B][/SIZE]
+
+Please include:
+
+[LIST]
+[*]Exact phone model and original firmware version
+[*]Clean flash or update from an older build
+[*]Recovery version used
+[*]Steps required to reproduce the problem
+[*]Relevant logcat (for telephony, adb logcat -b radio) and dmesg
+[/LIST]
+
+[SIZE="4"][B]Changelog[/B][/SIZE]
+
+[B]2026-12-28 — Beta 1[/B]
+
+[LIST]
+[*]First public build.
+[*]3.4 kernel built from source.
+[*]Stock V10c radio stack: network registration and voice calls.
+[*]Charging with the phone off.
+[/LIST]
+
+[SIZE="4"][B]Credits[/B][/SIZE]
+
+[LIST]
+[*]CyanogenMod team
+[*]Code Aurora Forum
+[*]LG for the original device software
+[*]chijure — device tree, porting and testing
+[*]All testers and contributors
+[/LIST]
+
+[B][U][SIZE="4"][PLAIN]XDA:DevDB Information[/PLAIN][/SIZE][/U][/B]
+[SIZE=3][B]CyanogenMod 10.1 for LG Optimus L3 E400[/B][/SIZE]
+
+[B][U]Contributors[/U][/B]
+[B]chijure[/B]
+[B]ROM OS Version:[/B] 4.2.2 Jelly Bean
+[B]ROM Kernel:[/B] Linux 3.4
+[B]ROM Firmware Required:[/B] TWRP for E400
+[B]Based On:[/B] CyanogenMod 10.1
+
+[B][U]Version Information[/U][/B]
+[B]Status:[/B] Beta
+[B]Current Beta Version:[/B] cm-10.1-20261227-UNOFFICIAL-e400.zip
+[B]Build Date:[/B] 2026-12-27
+
+[B]Created[/B] 2026-12-28
+[B]Last Updated[/B] 2026-12-28
