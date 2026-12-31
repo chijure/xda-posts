@@ -16,7 +16,7 @@ This is an unofficial TWRP 3.1.1-0.1 build for the [B]LG L50 D213[/B] (codename 
 [COLOR="Red"][B]Only for the LG L50 D213. Do not flash it on the D210, D221, D227 or any other L50 variant.[/B][/COLOR]
 
 [COLOR="Red"][B]Requires root and the patched LK.[/B][/COLOR] The stock D213 bootloader refuses unsigned recovery images and shows [I]"ERROR: Boot cerification verify <-1>"[/I]. Follow this guide first:
-[URL=""][GUIDE] How To Root and Unlock the Bootloader LG L50 D213 (MT6572)[/URL]
+[URL="https://xdaforums.com/t/guide-how-to-root-and-unlock-the-bootloader-lg-l50-d213-mt6572.4815923/"][GUIDE] How To Root and Unlock the Bootloader LG L50 D213 (MT6572)[/URL]
 
 [SIZE="4"][B]Current status[/B][/SIZE]
 
@@ -32,6 +32,7 @@ Tested on real hardware, D213 on firmware D21310c with the patched LK:
 [*]Wipe Cache and Dalvik cache
 [*]Settings are saved (stored in /data/media/0/TWRP)
 [*]Reboot to System returns to Android (no recovery loop)
+[*]CPU temperature shown in the header (thermal_zone4) and the battery level refreshed every 5s (new in v7)
 [/LIST]
 
 [B]Not tested yet:[/B] a full backup-to-restore cycle. Do not rely on a TWRP backup as your only copy until someone confirms a restore.
@@ -55,12 +56,12 @@ Tested on real hardware, D213 on firmware D21310c with the patched LK:
 adb pull /sdcard/recovery-stock.img[/CODE]
 
 [B]2. Flash TWRP:[/B]
-[CODE]adb push twrp-3.1.1-0.1-luv50ss.img /sdcard/twrp.img
+[CODE]adb push twrp-3.1.1-0.1-luv50ss-v7.img /sdcard/twrp.img
 adb shell "su -c 'dd if=/sdcard/twrp.img of=/dev/recovery bs=512; sync'"[/CODE]
 
 [B]3. Verify the readback before rebooting:[/B]
 [CODE]adb shell "su -c 'sync; echo 3 > /proc/sys/vm/drop_caches; sleep 3; dd if=/dev/recovery bs=512 count=16096 | md5sum'"[/CODE]
-It must print [B]9a01f28ce1cb7a7e56f9c07653da85ec[/B]. [COLOR="Red"][B]If it does not match, do NOT reboot:[/B][/COLOR] repeat Step 2.
+It must print [B]e2c5cbfb90e6916d65e657237b93c41e[/B]. [COLOR="Red"][B]If it does not match, do NOT reboot:[/B][/COLOR] repeat Step 2.
 
 [I]sync[/I] and [I]drop_caches[/I] make sure the readback comes from the eMMC itself and not from what is still in memory: otherwise the check can pass while the partition is not completely written yet, and a reboot right away leaves it half written.
 
@@ -76,7 +77,7 @@ On LineageOS 11 you can also enable [I]Settings > Developer options > Advanced r
 [SIZE="4"][B]Download[/B][/SIZE]
 
 [LIST]
-[*][URL=""]twrp-3.1.1-0.1-luv50ss.img[/URL] - 7.9 MB | MD5: 9a01f28ce1cb7a7e56f9c07653da85ec
+[*][URL="https://github.com/chijure-android-system-development/android_device_lge_luv50ss/releases/download/twrp-3.1.1-0.1-v7/twrp-3.1.1-0.1-luv50ss-v7.img"]twrp-3.1.1-0.1-luv50ss-v7.img[/URL] - 7.9 MB | MD5: e2c5cbfb90e6916d65e657237b93c41e
 [/LIST]
 
 [SIZE="4"][B]Screenshots[/B][/SIZE]
